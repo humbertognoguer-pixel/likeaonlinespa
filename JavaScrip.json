@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Likea Online - Portal Inmobiliario</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0066ff;
+            --primary-dark: #0052cc;
+            --secondary: #00c853;
+            --danger: #ff1744;
+            --warning: #ffc400;
+            --dark: #1a1a2e;
+            --gray-100: #f8f9fa;
+            --gray-200: #e9ecef;
+            --gray-300: #dee2e6;
+            --gray-600: #6c757d;
+            --gray-800: #343a40;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--gray-100); color: var(--dark); line-height: 1.6; }
+        
+        /* Navigation */
+        .navbar { background: white; box-shadow: var(--shadow); position: fixed; width: 100%; top: 0; z-index: 1000; }
+        .nav-container { max-width: 1400px; margin: 0 auto; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.8rem; font-weight: 700; color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; cursor: pointer; }
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
+        .nav-link { text-decoration: none; color: var(--gray-800); font-weight: 500; cursor: pointer; transition: color 0.3s; }
+        .nav-link:hover { color: var(--primary); }
+        
+        /* Buttons */
+        .btn { padding: 0.75rem 1.5rem; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; transition: all 0.3s; font-size: 0.95rem; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        .btn-secondary { background: white; color: var(--primary); border: 2px solid var(--primary); }
+        .btn-success { background: var(--secondary); color: white; }
+        .btn-danger { background: var(--danger); color: white; }
+        
+        /* Layout */
+        .main-content { margin-top: 80px; min-height: calc(100vh - 80px); }
+        .page { display: none; animation: fadeIn 0.4s ease; }
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Hero */
+        .hero { background: linear-gradient(135deg, var(--dark) 0%, #16213e 100%); color: white; padding: 6rem 2rem; text-align: center; }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 1rem; font-weight: 700; }
+        .hero p { font-size: 1.25rem; opacity: 0.9; margin-bottom: 2rem; }
+        
+        /* Search */
+        .search-container { max-width: 900px; margin: -2rem auto 0; padding: 0 2rem; position: relative; z-index: 100; }
+        .search-box { background: white; border-radius: 16px; padding: 2rem; box-shadow: var(--shadow-lg); }
+        .search-grid { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 1rem; align-items: end; }
+        .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+        .form-group label { font-weight: 600; color: var(--gray-800); font-size: 0.9rem; }
+        .form-control { padding: 0.875rem 1rem; border: 2px solid var(--gray-200); border-radius: 8px; font-size: 1rem; transition: border-color 0.3s; }
+        .form-control:focus { outline: none; border-color: var(--primary); }
+        .search-btn { height: 48px; padding: 0 2rem; }
+        
+        /* Features */
+        .features { padding: 6rem 2rem; max-width: 1400px; margin: 0 auto; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 3rem; color: var(--dark); }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .feature-card { background: white; padding: 2.5rem; border-radius: 16px; box-shadow: var(--shadow); text-align: center; transition: transform 0.3s; }
+        .feature-card:hover { transform: translateY(-5px); }
+        .feature-icon { width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; color: white; font-size: 2rem; }
+        
+        /* Property Cards */
+        .properties-section { padding: 4rem 2rem; max-width: 1400px; margin: 0 auto; }
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+        .properties-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 2rem; }
+        .property-card { background: white; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); cursor: pointer; transition: transform 0.3s, box-shadow 0.3s; }
+        .property-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+        .property-image { width: 100%; height: 240px; object-fit: cover; }
+        .property-badge { position: absolute; top: 1rem; left: 1rem; background: var(--secondary); color: white; padding: 0.5rem 1rem; border-radius: 20px; font-weight: 600; font-size: 0.875rem; }
+        .property-image-container { position: relative; }
+        .property-content { padding: 1.5rem; }
+        .property-price { font-size: 1.75rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem; }
+        .property-address { color: var(--gray-600); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+        .property-features { display: flex; gap: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--gray-200); }
+        .property-feature { display: flex; align-items: center; gap: 0.5rem; color: var(--gray-600); }
+        
+        /* Listings Page */
+        .listings-container { display: flex; height: calc(100vh - 80px); }
+        .listings-sidebar { width: 400px; background: white; border-right: 1px solid var(--gray-200); overflow-y: auto; padding: 2rem; }
+        .filter-group { margin-bottom: 1.5rem; }
+        .filter-group h4 { margin-bottom: 0.75rem; font-weight: 600; }
+        .price-range { display: flex; gap: 1rem; align-items: center; }
+        .checkbox-group { display: flex; flex-direction: column; gap: 0.5rem; }
+        .checkbox-label { display: flex; align-items: center; gap: 0.5rem; cursor: pointer; }
+        .listings-map { flex: 1; background: var(--gray-200); position: relative; }
+        .map-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column; color: var(--gray-600); }
+        .map-marker { position: absolute; background: var(--primary); color: white; padding: 0.5rem 1rem; border-radius: 8px; font-weight: 600; cursor: pointer; transform: translate(-50%, -100%); box-shadow: var(--shadow); }
+        .map-marker::after { content: ''; position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); border-left: 8px solid transparent; border-right: 8px solid transparent; border-top: 8px solid var(--primary); }
+        
+        /* Property Detail */
+        .property-detail { max-width: 1400px; margin: 0 auto; padding: 2rem; }
+        .detail-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 3rem; }
+        .detail-gallery { background: white; border-radius: 16px; overflow: hidden; margin-bottom: 2rem; }
+        .detail-main-image { width: 100%; height: 500px; object-fit: cover; }
+        .detail-thumbnails { display: flex; gap: 1rem; padding: 1rem; overflow-x: auto; }
+        .detail-thumb { width: 100px; height: 75px; object-fit: cover; border-radius: 8px; cursor: pointer; opacity: 0.7; transition: opacity 0.3s; }
+        .detail-thumb:hover, .detail-thumb.active { opacity: 1; }
+        .detail-info { background: white; padding: 2rem; border-radius: 16px; margin-bottom: 2rem; }
+        .detail-header { margin-bottom: 2rem; }
+        .detail-price { font-size: 2.5rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem; }
+        .detail-title { font-size: 1.75rem; margin-bottom: 0.5rem; }
+        .detail-address { color: var(--gray-600); font-size: 1.1rem; }
+        .detail-features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin: 2rem 0; padding: 2rem 0; border-top: 1px solid var(--gray-200); border-bottom: 1px solid var(--gray-200); }
+        .detail-feature { text-align: center; }
+        .detail-feature-value { font-size: 1.5rem; font-weight: 700; color: var(--dark); }
+        .detail-feature-label { color: var(--gray-600); font-size: 0.9rem; }
+        .contact-card { background: white; padding: 2rem; border-radius: 16px; position: sticky; top: 100px; }
+        .contact-form .form-group { margin-bottom: 1rem; }
+        .contact-form textarea { resize: vertical; min-height: 120px; width: 100%; }
+        .promote-btn { width: 100%; margin-top: 1rem; padding: 1rem; font-size: 1.1rem; }
+        
+        /* Dashboard */
+        .dashboard { max-width: 1400px; margin: 0 auto; padding: 2rem; }
+        .dashboard-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
+        .stat-card { background: white; padding: 1.5rem; border-radius: 16px; box-shadow: var(--shadow); display: flex; align-items: center; gap: 1rem; }
+        .stat-icon { width: 60px; height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+        .stat-icon.blue { background: #e3f2fd; color: var(--primary); }
+        .stat-icon.green { background: #e8f5e9; color: var(--secondary); }
+        .stat-icon.orange { background: #fff3e0; color: var(--warning); }
+        .stat-icon.red { background: #ffebee; color: var(--danger); }
+        .stat-info h4 { color: var(--gray-600); font-size: 0.9rem; margin-bottom: 0.25rem; }
+        .stat-value { font-size: 1.75rem; font-weight: 700; }
+        .dashboard-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; }
+        .dashboard-card { background: white; border-radius: 16px; padding: 1.5rem; box-shadow: var(--shadow); }
+        .dashboard-card h3 { margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+        .table { width: 100%; border-collapse: collapse; }
+        .table th, .table td { padding: 1rem; text-align: left; border-bottom: 1px solid var(--gray-200); }
+        .table th { font-weight: 600; color: var(--gray-600); font-size: 0.875rem; text-transform: uppercase; }
+        .status-badge { padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.875rem; font-weight: 500; }
+        .status-active { background: #e8f5e9; color: var(--secondary); }
+        .status-pending { background: #fff3e0; color: #f57c00; }
+        .lead-item { display: flex; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--gray-200); }
+        .lead-avatar { width: 50px; height: 50px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-weight: 600; }
+        .lead-info h4 { font-weight: 600; margin-bottom: 0.25rem; }
+        .lead-info p { color: var(--gray-600); font-size: 0.875rem; }
+        
+        /* Modals */
+        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 2000; }
+        .modal-overlay.active { display: flex; }
+        .modal { background: white; border-radius: 16px; width: 90%; max-width: 500px; max-height: 90vh; overflow-y: auto; animation: modalSlide 0.3s ease; }
+        @keyframes modalSlide { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        .modal-header { padding: 1.5rem; border-bottom: 1px solid var(--gray-200); display: flex; justify-content: space-between; align-items: center; }
+        .modal-body { padding: 1.5rem; }
+        .modal-footer { padding: 1.5rem; border-top: 1px solid var(--gray-200); display: flex; gap: 1rem; justify-content: flex-end; }
+        .close-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--gray-600); }
+        
+        /* Auth */
+        .auth-container { max-width: 450px; margin: 4rem auto; padding: 2rem; }
+        .auth-box { background: white; padding: 2.5rem; border-radius: 16px; box-shadow: var(--shadow-lg); }
+        .auth-subtitle { text-align: center; color: var(--gray-600); margin-bottom: 2rem; }
+        .auth-form .form-group { margin-bottom: 1.25rem; }
+        .auth-form input { width: 100%; }
+        .auth-footer { text-align: center; margin-top: 1.5rem; color: var(--gray-600); }
+        .auth-footer a { color: var(--primary); text-decoration: none; font-weight: 600; cursor: pointer; }
+        
+        /* Toast */
+        .toast-container { position: fixed; top: 100px; right: 2rem; z-index: 3000; display: flex; flex-direction: column; gap: 1rem; }
+        .toast { background: white; padding: 1rem 1.5rem; border-radius: 8px; box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 1rem; min-width: 300px; animation: toastSlide 0.3s ease; }
+        @keyframes toastSlide { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        .toast.success { border-left: 4px solid var(--secondary); }
+        .toast.error { border-left: 4px solid var(--danger); }
+        .toast.info { border-left: 4px solid var(--primary); }
+        
+        /* Payment */
+        .payment-breakdown { background: var(--gray-100); padding: 1.5rem; border-radius: 12px; margin: 1.5rem 0; }
+        .breakdown-row { display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px dashed var(--gray-300); }
+        .breakdown-row:last-child { border-bottom: none; font-weight: 700; font-size: 1.1rem; color: var(--dark); }
+        .breakdown-label { display: flex; align-items: center; gap: 0.5rem; }
+        .info-icon { color: var(--gray-600); cursor: help; }
+        
+        /* Empty States */
+        .empty-state { text-align: center; padding: 4rem 2rem; color: var(--gray-600); }
+        .empty-state i { font-size: 4rem; margin-bottom: 1rem; opacity: 0.5; }
+        
+        /* Responsive */
+        @media (max-width: 1024px) { 
+            .detail-grid, .dashboard-grid { grid-template-columns: 1fr; } 
+            .listings-container { flex-direction: column; }
+            .listings-sidebar { width: 100%; height: auto; max-height: 50vh; }
+            .listings-map { height: 50vh; }
+        }
+        @media (max-width: 768px) { 
+            .hero h1 { font-size: 2rem; } 
+            .search-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .properties-grid { grid-template-columns: 1fr; }
+            .detail-main-image { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+<!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="router.navigate('home')">
+                <i class="fas fa-home"></i>
+                Likea Online
+            </a>
+            <div class="nav-links">
+                <a class="nav-link" onclick="router.navigate('listings')">Comprar</a>
+                <a class="nav-link" onclick="router.navigate('listings')">Alquilar</a>
+                <a class="nav-link" onclick="router.navigate('dashboard')">Dashboard</a>
+                <button class="btn btn-primary" id="authBtn" onclick="auth.toggleModal()">Iniciar Sesión</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <section class="hero">
+                <h1>Encontrá tu hogar ideal</h1>
+                <p>Más de 10,000 propiedades en Buenos Aires y alrededores</p>
+            </section>
+
+            <div class="search-container">
+                <div class="search-box">
+                    <div class="search-grid">
+                        <div class="form-group">
+                            <label>Ubicación</label>
+                            <input type="text" class="form-control" id="homeSearch" placeholder="¿Dónde querés vivir?">
+                        </div>
+                        <div class="form-group">
+                            <label>Tipo</label>
+                            <select class="form-control" id="homeType">
+                                <option value="">Todos</option>
+                                <option value="apartment">Departamento</option>
+                                <option value="house">Casa</option>
+                                <option value="ph">PH</option>
+                                <option value="loft">Loft</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Precio Máx</label>
+                            <select class="form-control" id="homePrice">
+                                <option value="">Sin límite</option>
+                                <option value="150000">USD 150,000</option>
+                                <option value="300000">USD 300,000</option>
+                                <option value="500000">USD 500,000</option>
+                                <option value="1000000">USD 1,000,000</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary search-btn" onclick="searchFromHome()">
+                            <i class="fas fa-search"></i> Buscar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <section class="features">
+                <h2 class="section-title">¿Por qué elegir Likea?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-search"></i></div>
+                        <h3>Búsqueda Inteligente</h3>
+                        <p>Encontrá tu propiedad ideal con filtros avanzados y mapa interactivo</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h3>Propiedades Verificadas</h3>
+                        <p>Todas nuestras propiedades pasan por un proceso de verificación</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-rocket"></i></div>
+                        <h3>Promocioná tu Propiedad</h3>
+                        <p>Destacá tu aviso y llegá a miles de compradores potenciales</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="properties-section">
+                <div class="section-header">
+                    <h2>Propiedades Destacadas</h2>
+                    <button class="btn btn-secondary" onclick="router.navigate('listings')">Ver todas</button>
+                </div>
+                <div class="properties-grid" id="featuredProperties"></div>
+            </section>
+        </div>
+
+        <!-- Listings Page -->
+        <div id="listings" class="page">
+            <div class="listings-container">
+                <aside class="listings-sidebar">
+                    <h3>Filtros</h3>
+                    <div class="filters">
+                        <div class="filter-group">
+                            <h4>Ubicación</h4>
+                            <input type="text" class="form-control" id="filterLocation" placeholder="Barrio o ciudad">
+                        </div>
+                        <div class="filter-group">
+                            <h4>Tipo de Propiedad</h4>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label"><input type="checkbox" value="apartment" checked onchange="filterProperties()"> Departamento</label>
+                                <label class="checkbox-label"><input type="checkbox" value="house" checked onchange="filterProperties()"> Casa</label>
+                                <label class="checkbox-label"><input type="checkbox" value="ph" checked onchange="filterProperties()"> PH</label>
+                                <label class="checkbox-label"><input type="checkbox" value="loft" checked onchange="filterProperties()"> Loft</label>
+                            </div>
+                        </div>
+                        <div class="filter-group">
+                            <h4>Rango de Precio (USD)</h4>
+                            <div class="price-range">
+                                <input type="number" class="form-control" id="minPrice" placeholder="Min" onchange="filterProperties()">
+                                <span>-</span>
+                                <input type="number" class="form-control" id="maxPrice" placeholder="Max" onchange="filterProperties()">
+                            </div>
+                        </div>
+                        <div class="filter-group">
+                            <h4>Dormitorios</h4>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label"><input type="checkbox" value="1" checked onchange="filterProperties()"> 1</label>
+                                <label class="checkbox-label"><input type="checkbox" value="2" checked onchange="filterProperties()"> 2</label>
+                                <label class="checkbox-label"><input type="checkbox" value="3" checked onchange="filterProperties()"> 3+</label>
+                            </div>
+                        </div>
+                    </div>
+                    <h3>Resultados</h3>
+                    <div id="listingsResults"></div>
+                </aside>
+                <div class="listings-map">
+                    <div class="map-placeholder">
+                        <i class="fas fa-map-marked-alt" style="font-size: 4rem; margin-bottom: 1rem;"></i>
+                        <p>Mapa Interactivo</p>
+                        <p style="font-size: 0.9rem;">Hacé clic en los marcadores para ver propiedades</p>
+                    </div>
+                    <div id="mapMarkers"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Property Detail Page -->
+        <div id="property" class="page">
+            <div class="property-detail">
+                <button class="btn btn-secondary" onclick="router.back()" style="margin-bottom: 1rem;">
+                    <i class="fas fa-arrow-left"></i> Volver
+                </button>
+                <div class="detail-grid">
+                    <div class="detail-main">
+                        <div class="detail-gallery">
+                            <img id="detailMainImage" class="detail-main-image" src="" alt="">
+                            <div class="detail-thumbnails" id="detailThumbnails"></div>
+                        </div>
+                        <div class="detail-info">
+                            <div class="detail-header">
+                                <div class="detail-price" id="detailPrice"></div>
+                                <h1 class="detail-title" id="detailTitle"></h1>
+                                <div class="detail-address" id="detailAddress"></div>
+                            </div>
+                            <div class="detail-features-grid" id="detailFeatures"></div>
+                            <div class="detail-description">
+                                <h3 style="margin-bottom: 1rem;">Descripción</h3>
+                                <p id="detailDescription"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <aside class="detail-sidebar">
+                        <div class="contact-card">
+                            <h3>Contactar al Vendedor</h3>
+                            <form class="contact-form" onsubmit="submitLead(event)">
+                                <div class="form-group">
+                                    <label>Nombre</label>
+                                    <input type="text" class="form-control" id="leadName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" class="form-control" id="leadEmail" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Teléfono</label>
+                                    <input type="tel" class="form-control" id="leadPhone">
+                                </div>
+                                <div class="form-group">
+                                    <label>Mensaje</label>
+                                    <textarea class="form-control" id="leadMessage" placeholder="Hola, me interesa esta propiedad..."></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar Consulta</button>
+                            </form>
+                            <hr style="margin: 1.5rem 0; border: none; border-top: 1px solid var(--gray-200);">
+                            <button class="btn btn-success promote-btn" onclick="openPromoteModal()">
+                                <i class="fas fa-rocket"></i> Promocionar Propiedad
+                            </button>
+                            <p style="margin-top: 1rem; font-size: 0.875rem; color: var(--gray-600); text-align: center;">Destacá tu aviso por solo USD 30</p>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Page -->
+        <div id="dashboard" class="page">
+            <div class="dashboard">
+                <div class="dashboard-header">
+                    <h1>Dashboard</h1>
+                    <p style="color: var(--gray-600);">Bienvenido de vuelta, <span id="userName">Usuario</span></p>
+                </div>
+
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon blue"><i class="fas fa-home"></i></div>
+                        <div class="stat-info">
+                            <h4>Mis Propiedades</h4>
+                            <div class="stat-value" id="statProperties">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green"><i class="fas fa-user-check"></i></div>
+                        <div class="stat-info">
+                            <h4>Leads Recibidos</h4>
+                            <div class="stat-value" id="statLeads">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange"><i class="fas fa-eye"></i></div>
+                        <div class="stat-info">
+                            <h4>Vistas Totales</h4>
+                            <div class="stat-value" id="statViews">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon red"><i class="fas fa-ad"></i></div>
+                        <div class="stat-info">
+                            <h4>Publicidad Activa</h4>
+                            <div class="stat-value" id="statAds">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3>Mis Propiedades <button class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.875rem;"><i class="fas fa-plus"></i> Nueva</button></h3>
+                        <table class="table">
+                            <thead>
+                                <tr><th>Propiedad</th><th>Precio</th><th>Estado</th><th>Vistas</th><th>Acciones</th></tr>
+                            </thead>
+                            <tbody id="myPropertiesTable"></tbody>
+                        </table>
+                    </div>
+
+                    <div>
+                        <div class="dashboard-card" style="margin-bottom: 2rem;">
+                            <h3>Leads Recientes</h3>
+                            <div id="recentLeads"></div>
+                        </div>
+                        <div class="dashboard-card">
+                            <h3>Publicidades Activas</h3>
+                            <table class="table">
+                                <thead>
+                                    <tr><th>Propiedad</th><th>Estado</th></tr>
+                                </thead>
+                                <tbody id="activeAdsTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Auth Modal -->
+    <div class="modal-overlay" id="authModal">
+        <div class="modal" style="max-width: 450px;">
+            <div class="modal-body" style="padding: 2.5rem;">
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <h2 id="authTitle">Iniciar Sesión</h2>
+                    <p class="auth-subtitle" id="authSubtitle">Ingresá a tu cuenta de Likea</p>
+                </div>
+                <form class="auth-form" id="authForm" onsubmit="auth.handleSubmit(event)">
+                    <div class="form-group" id="nameField" style="display: none;">
+                        <label>Nombre completo</label>
+                        <input type="text" class="form-control" id="authName" placeholder="Tu nombre">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" class="form-control" id="authEmail" placeholder="tu@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Contraseña</label>
+                        <input type="password" class="form-control" id="authPassword" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                        <span id="authButtonText">Iniciar Sesión</span>
+                    </button>
+                </form>
+                <div class="auth-footer">
+                    <p id="authToggleText">¿No tenés cuenta? <a onclick="auth.toggleMode()">Registrate</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Promote Modal -->
+    <div class="modal-overlay" id="promoteModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-rocket"></i> Promocionar Propiedad</h3>
+                <button class="close-btn" onclick="closePromoteModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Destacá tu propiedad y llegá a miles de compradores potenciales en Likea Network.</p>
+                
+                <div class="payment-breakdown">
+                    <div class="breakdown-row">
+                        <span class="breakdown-label">Inversión en publicidad <i class="fas fa-info-circle info-icon" title="USD 20 se destinan directamente a publicidad"></i></span>
+                        <span>USD 20.00</span>
+                    </div>
+                    <div class="breakdown-row">
+                        <span class="breakdown-label">Comisión Likea Online <i class="fas fa-info-circle info-icon" title="USD 10 por gestión y plataforma"></i></span>
+                        <span>USD 10.00</span>
+                    </div>
+                    <div class="breakdown-row">
+                        <span>Total a pagar</span>
+                        <span style="color: var(--primary); font-size: 1.25rem;">USD 30.00</span>
+                    </div>
+                </div>
+
+                <div style="background: #e3f2fd; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                    <p style="font-size: 0.9rem; color: var(--primary);"><i class="fas fa-lightbulb"></i> <strong>Tip:</strong> Las propiedades promocionadas reciben hasta 5x más vistas.</p>
+                </div>
+
+                <div class="form-group">
+                    <label>Duración de la campaña</label>
+                    <select class="form-control" id="campaignDuration">
+                        <option value="7">7 días - USD 30</option>
+                        <option value="14">14 días - USD 50 (Ahorrá USD 10)</option>
+                        <option value="30">30 días - USD 90 (Ahorrá USD 30)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closePromoteModal()">Cancelar</button>
+                <button class="btn btn-success" onclick="processPayment()"><i class="fas fa-credit-card"></i> Pagar con Stripe</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+<script>
+        // Data Store - 6 propiedades ficticias
+        const store = {
+            properties: [
+                {
+                    id: 1,
+                    title: "Moderno Departamento en Palermo",
+                    address: "Av. Santa Fe 3200, Palermo, CABA",
+                    price: 185000,
+                    type: "apartment",
+                    bedrooms: 2,
+                    bathrooms: 1,
+                    sqft: 75,
+                    image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800",
+                    images: [
+                        "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800",
+                        "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800",
+                        "https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?w=800"
+                    ],
+                    description: "Hermoso departamento de 2 ambientes en el corazón de Palermo. Totalmente renovado con cocina equipada, balcón terraza y excelente luminosidad. Edificio con amenities: pileta, gimnasio y seguridad 24hs.",
+                    lat: -34.5889,
+                    lng: -58.3939,
+                    owner: "María González",
+                    featured: true,
+                    views: 245
+                },
+                {
+                    id: 2,
+                    title: "Casa Familiar en Belgrano",
+                    address: "Calle Echeverría 1500, Belgrano, CABA",
+                    price: 450000,
+                    type: "house",
+                    bedrooms: 4,
+                    bathrooms: 3,
+                    sqft: 280,
+                    image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800",
+                    images: [
+                        "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800",
+                        "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800",
+                        "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800"
+                    ],
+                    description: "Espectacular casa de 4 dormitorios en zona residencial de Belgrano. Jardín de 200m², pileta climatizada, quincho con parrilla y cochera para 2 autos. Excelente estado, lista para mudarse.",
+                    lat: -34.5621,
+                    lng: -58.4567,
+                    owner: "Carlos Rodríguez",
+                    featured: true,
+                    views: 189
+                },
+                {
+                    id: 3,
+                    title: "Loft Industrial en San Telmo",
+                    address: "Defensa 1200, San Telmo, CABA",
+                    price: 120000,
+                    type: "loft",
+                    bedrooms: 1,
+                    bathrooms: 1,
+                    sqft: 55,
+                    image: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800",
+                    images: [
+                        "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800",
+                        "https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=800",
+                        "https://images.unsplash.com/photo-1554995207-c18c203602cb?w=800"
+                    ],
+                    description: "Loft estilo industrial en edificio histórico de San Telmo. Techos de 4m de altura, ventanales originales, cocina integrada. Ideal para inversión o vivienda. Cerca de Plaza Dorrego.",
+                    lat: -34.6219,
+                    lng: -58.3718,
+                    owner: "Lucía Martínez",
+                    featured: false,
+                    views: 156
+                },
+                {
+                    id: 4,
+                    title: "Penthouse de Lujo en Puerto Madero",
+                    address: "Olga Cossettini 1500, Puerto Madero, CABA",
+                    price: 890000,
+                    type: "apartment",
+                    bedrooms: 3,
+                    bathrooms: 3,
+                    sqft: 220,
+                    image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800",
+                    images: [
+                        "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800",
+                        "https://images.unsplash.com/photo-1512918760513-95f1925a6c54?w=800",
+                        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800"
+                    ],
+                    description: "Penthouse espectacular con vista panorámica al dique y ciudad. 3 suites, terraza privada con jacuzzi, cochera triple. Edificio de categoría con spa, wine bar y servicio de mucama.",
+                    lat: -34.6109,
+                    lng: -58.3626,
+                    owner: "Juan Pablo López",
+                    featured: true,
+                    views: 423
+                },
+                {
+                    id: 5,
+                    title: "Studio Moderno en Recoleta",
+                    address: "Av. Callao 800, Recoleta, CABA",
+                    price: 95000,
+                    type: "apartment",
+                    bedrooms: 1,
+                    bathrooms: 1,
+                    sqft: 35,
+                    image: "https://images.unsplash.com/photo-1536376072261-38c75010e6c9?w=800",
+                    images: [
+                        "https://images.unsplash.com/photo-1536376072261-38c75010e6c9?w=800",
+                        "https://images.unsplash.com/photo-1484154218962-a1c002085d2f?w=800",
+                        "https://images.unsplash.com/photo-1507089947368-19c1da9775ae?w=800"
+                    ],
+                    description: "Monoambiente moderno y funcional en Recoleta. Cocina equipada, baño completo, placard empotrado. Excelente ubicación cerca de hospitales, universidades y transporte público.",
+                    lat: -34.5944,
+                    lng: -58.3933,
+                    owner: "Ana Silva",
+                    featured: false,
+                    views: 134
+                },
+                {
+                    id: 6,
+                    title: "Casa en Barrio Cerrado Nordelta",
+                    address: "Av. de los Lagos 500, Nordelta, Tigre",
+                    price: 380000,
+                    type: "house",
+                    bedrooms: 4,
+                    bathrooms: 3,
+                    sqft: 320,
+                    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800",
+                    images: [
+                        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800",
+                        "https://images.unsplash.com/photo-1600566753190-17f0baa2a6b3?w=800",
+                        "https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=800"
+                    ],
+                    description: "Casa de 4 dormitorios en exclusivo barrio cerrado de Nordelta. Jardín con pileta, deck de madera, cochera cubierta. Seguridad 24hs, club house con golf, tenis y náutica.",
+                    lat: -34.4089,
+                    lng: -58.6421,
+                    owner: "Roberto Fernández",
+                    featured: true,
+                    views: 312
+                }
+            ],
+            leads: [],
+            ads: [],
+            currentUser: null,
+            currentProperty: null
+        };
+
+        // Initialize from localStorage
+        function initStore() {
+            const saved = localStorage.getItem('likeaStore');
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                store.leads = parsed.leads || [];
+                store.ads = parsed.ads || [];
+                store.currentUser = parsed.currentUser || null;
+            }
+        }
+
+        function saveStore() {
+            localStorage.setItem('likeaStore', JSON.stringify({
+                leads: store.leads,
+                ads: store.ads,
+                currentUser: store.currentUser
+            }));
+        }
+
+        // Router
+        const router = {
+            currentPage: 'home',
+            history: [],
+
+            navigate(page, params = {}) {
+                this.history.push(this.currentPage);
+                this.currentPage = page;
+                
+                document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+                
+                const target = document.getElementById(page);
+                if (target) {
+                    target.classList.add('active');
+                    window.scrollTo(0, 0);
+                }
+
+                if (page === 'home') renderFeaturedProperties();
+                if (page === 'listings') {
+                    renderListings();
+                    renderMapMarkers();
+                }
+                if (page === 'property' && params.propertyId) {
+                    loadPropertyDetail(params.propertyId);
+                }
+                if (page === 'dashboard') {
+                    if (!store.currentUser) {
+                        auth.toggleModal();
+                        return;
+                    }
+                    renderDashboard();
+                }
+            },
+
+            back() {
+                if (this.history.length > 0) {
+                    const prev = this.history.pop();
+                    this.currentPage = prev;
+                    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+                    document.getElementById(prev).classList.add('active');
+                } else {
+                    this.navigate('home');
+                }
+            }
+        };
+
+        // Auth System
+        const auth = {
+            isLogin: true,
+
+            toggleModal() {
+                const modal = document.getElementById('authModal');
+                modal.classList.toggle('active');
+            },
+
+            toggleMode() {
+                this.isLogin = !this.isLogin;
+                document.getElementById('authTitle').textContent = this.isLogin ? 'Iniciar Sesión' : 'Crear Cuenta';
+                document.getElementById('authSubtitle').textContent = this.isLogin ? 'Ingresá a tu cuenta de Likea' : 'Registrate gratis en Likea';
+                document.getElementById('authButtonText').textContent = this.isLogin ? 'Iniciar Sesión' : 'Crear Cuenta';
+                document.getElementById('authToggleText').innerHTML = this.isLogin 
+                    ? '¿No tenés cuenta? <a onclick="auth.toggleMode()">Registrate</a>'
+                    : '¿Ya tenés cuenta? <a onclick="auth.toggleMode()">Iniciá sesión</a>';
+                document.getElementById('nameField').style.display = this.isLogin ? 'none' : 'block';
+            },
+
+            handleSubmit(e) {
+                e.preventDefault();
+                const email = document.getElementById('authEmail').value;
+                const name = document.getElementById('authName').value;
+
+                store.currentUser = {
+                    email,
+                    name: name || email.split('@')[0],
+                    id: Date.now()
+                };
+
+                saveStore();
+                showToast(this.isLogin ? 'Sesión iniciada correctamente' : 'Cuenta creada exitosamente', 'success');
+                this.updateUI();
+                this.toggleModal();
+            },
+
+            logout() {
+                store.currentUser = null;
+                saveStore();
+                this.updateUI();
+                router.navigate('home');
+                showToast('Sesión cerrada', 'info');
+            },
+
+            updateUI() {
+                const btn = document.getElementById('authBtn');
+                if (store.currentUser) {
+                    btn.innerHTML = <i class="fas fa-user"></i> ${store.currentUser.name};
+                    btn.onclick = () => { if (confirm('¿Cerrar sesión?')) this.logout(); };
+                } else {
+                    btn.textContent = 'Iniciar Sesión';
+                    btn.onclick = () => this.toggleModal();
+                }
+            }
+        };
+
+        // Property Functions
+        function renderFeaturedProperties() {
+            const container = document.getElementById('featuredProperties');
+            const featured = store.properties.filter(p => p.featured).slice(0, 6);
+            container.innerHTML = featured.map(p => createPropertyCard(p)).join('');
+        }
+
+        function createPropertyCard(property) {
+            const formatPrice = (price) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(price);
+            
+            return `
+                <div class="property-card" onclick="router.navigate('property', {propertyId: ${property.id}})">
+                    <div class="property-image-container">
+                        <img src="${property.image}" alt="${property.title}" class="property-image">
+                        ${property.featured ? '<span class="property-badge">Destacado</span>' : ''}
+                    </div>
+                    <div class="property-content">
+                        <div class="property-price">${formatPrice(property.price)}</div>
+                        <div class="property-address"><i class="fas fa-map-marker-alt"></i> ${property.address}</div>
+                        <div class="property-features">
+                            <div class="property-feature"><i class="fas fa-bed"></i><span>${property.bedrooms} dorm</span></div>
+                            <div class="property-feature"><i class="fas fa-bath"></i><span>${property.bathrooms} baño</span></div>
+                            <div class="property-feature"><i class="fas fa-ruler-combined"></i><span>${property.sqft} m²</span></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderListings() {
+            const container = document.getElementById('listingsResults');
+            const filtered = getFilteredProperties();
+            
+            if (filtered.length === 0) {
+                container.innerHTML = <div class="empty-state"><i class="fas fa-search"></i><h3>No se encontraron propiedades</h3><p>Probá ajustando los filtros</p></div>;
+                return;
+            }
+
+            container.innerHTML = filtered.map(p => createPropertyCard(p)).join('');
+        }
+
+        function getFilteredProperties() {
+            const location = document.getElementById('filterLocation')?.value.toLowerCase() || '';
+            const minPrice = parseFloat(document.getElementById('minPrice')?.value) || 0;
+            const maxPrice = parseFloat(document.getElementById('maxPrice')?.value) || Infinity;
+            
+            const typeCheckboxes = document.querySelectorAll('input[type="checkbox"][value]:checked');
+            const selectedTypes = Array.from(typeCheckboxes)
+                .filter(cb => ['apartment', 'house', 'ph', 'loft'].includes(cb.value))
+                .map(cb => cb.value);
+            
+            const bedroomCheckboxes = document.querySelectorAll('input[type="checkbox"]:checked');
+            const selectedBedrooms = Array.from(bedroomCheckboxes)
+                .filter(cb => ['1', '2', '3'].includes(cb.value))
+                .map(cb => parseInt(cb.value));
+
+            return store.properties.filter(p => {
+                const matchLocation = !location || p.address.toLowerCase().includes(location) || p.title.toLowerCase().includes(location);
+                const matchPrice = p.price >= minPrice && p.price <= maxPrice;
+                const matchType = selectedTypes.length === 0 || selectedTypes.includes(p.type);
+                const matchBedrooms = selectedBedrooms.length === 0 || 
+                    (selectedBedrooms.includes(3) && p.bedrooms >= 3) || selectedBedrooms.includes(p.bedrooms);
+                return matchLocation && matchPrice && matchType && matchBedrooms;
+            });
+        }
+
+        function filterProperties() {
+            renderListings();
+            renderMapMarkers();
+        }
+
+        function renderMapMarkers() {
+            const container = document.getElementById('mapMarkers');
+            const filtered = getFilteredProperties();
+            
+            container.innerHTML = filtered.map((p, i) => {
+                const top = 20 + (i * 15) % 60;
+                const left = 20 + (i * 20) % 60;
+                return <div class="map-marker" style="top: ${top}%; left: ${left}%;" onclick="router.navigate('property', {propertyId: ${p.id}})">$${(p.price / 1000).toFixed(0)}k</div>;
+            }).join('');
+        }
+
+        function searchFromHome() {
+            document.getElementById('filterLocation').value = document.getElementById('homeSearch').value;
+            const type = document.getElementById('homeType').value;
+            if (type) {
+                document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+                    cb.checked = cb.value === type && ['apartment', 'house', 'ph', 'loft'].includes(cb.value);
+                });
+            }
+            const price = document.getElementById('homePrice').value;
+            if (price) document.getElementById('maxPrice').value = price;
+            
+            router.navigate('listings');
+        }
+
+        function loadPropertyDetail(id) {
+            const property = store.properties.find(p => p.id === id);
+            if (!property) return;
+            
+            store.currentProperty = property;
+            
+            document.getElementById('detailMainImage').src = property.image;
+            document.getElementById('detailPrice').textContent = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(property.price);
+            document.getElementById('detailTitle').textContent = property.title;
+            document.getElementById('detailAddress').innerHTML = <i class="fas fa-map-marker-alt"></i> ${property.address};
+            
+            document.getElementById('detailFeatures').innerHTML = `
+                <div class="detail-feature"><div class="detail-feature-value">${property.bedrooms}</div><div class="detail-feature-label">Dormitorios</div></div>
+                <div class="detail-feature"><div class="detail-feature-value">${property.bathrooms}</div><div class="detail-feature-label">Baños</div></div>
+                <div class="detail-feature"><div class="detail-feature-value">${property.sqft}</div><div class="detail-feature-label">m² totales</div></div>
+            `;
+            
+            document.getElementById('detailDescription').textContent = property.description;
+            document.getElementById('detailThumbnails').innerHTML = property.images.map((img, i) => 
+                <img src="${img}" class="detail-thumb ${i === 0 ? 'active' : ''}" onclick="changeMainImage('${img}', this)">
+            ).join('');
+        }
+
+        function changeMainImage(src, thumb) {
+            document.getElementById('detailMainImage').src = src;
+            document.querySelectorAll('.detail-thumb').forEach(t => t.classList.remove('active'));
+            thumb.classList.add('active');
+        }
+
+        function submitLead(e) {
+            e.preventDefault();
+            if (!store.currentProperty) return;
+            
+            const lead = {
+                id: Date.now(),
+                propertyId: store.currentProperty.id,
+                propertyTitle: store.currentProperty.title,
+                name: document.getElementById('leadName').value,
+                email: document.getElementById('leadEmail').value,
+                phone: document.getElementById('leadPhone').value,
+                message: document.getElementById('leadMessage').value,
+                date: new Date().toLocaleString()
+            };
+            
+            store.leads.push(lead);
+            saveStore();
+            showToast('Consulta enviada correctamente', 'success');
+            e.target.reset();
+        }
+
+        function openPromoteModal() {
+            if (!store.currentUser) {
+                auth.toggleModal();
+                showToast('Debes iniciar sesión para promocionar', 'error');
+                return;
+            }
+            document.getElementById('promoteModal').classList.add('active');
+        }
+
+        function closePromoteModal() {
+            document.getElementById('promoteModal').classList.remove('active');
+        }
+
+        function processPayment() {
+            const duration = parseInt(document.getElementById('campaignDuration').value);
+            const prices = { 7: 30, 14: 50, 30: 90 };
+            const price = prices[duration];
+            
+            showToast('Procesando pago...', 'info');
+            
+            setTimeout(() => {
+                const ad = {
+                    id: Date.now(),
+                    propertyId: store.currentProperty.id,
+                    propertyTitle: store.currentProperty.title,
+                    duration,
+                    price,
+                    status: 'active',
+                    createdAt: new Date().toISOString(),
+                    expiresAt: new Date(Date.now() + duration * 24 * 60 * 60 * 1000).toISOString()
+                };
+                
+                store.ads.push(ad);
+                saveStore();
+                closePromoteModal();
+                showToast(¡Propiedad promocionada por ${duration} días!, 'success');
+                if (router.currentPage === 'dashboard') renderDashboard();
+            }, 1500);
+        }
+
+        function renderDashboard() {
+            if (!store.currentUser) return;
+            
+            document.getElementById('userName').textContent = store.currentUser.name;
+            
+            const myProperties = store.properties.slice(0, 3);
+            const myLeads = store.leads.filter(l => myProperties.some(p => p.id === l.propertyId));
+            const myAds = store.ads.filter(a => myProperties.some(p => p.id === a.propertyId));
+            const totalViews = myProperties.reduce((sum, p) => sum + p.views, 0);
+            
+            document.getElementById('statProperties').textContent = myProperties.length;
+            document.getElementById('statLeads').textContent = myLeads.length;
+            document.getElementById('statViews').textContent = totalViews.toLocaleString();
+            document.getElementById('statAds').textContent = myAds.filter(a => a.status === 'active').length;
+            
+            document.getElementById('myPropertiesTable').innerHTML = myProperties.map(p => `
+                <tr>
+                    <td><div style="display: flex; align-items: center; gap: 1rem;"><img src="${p.image}" style="width: 60px; height: 45px; object-fit: cover; border-radius: 8px;"><div><div style="font-weight: 600;">${p.title}</div><div style="font-size: 0.875rem; color: var(--gray-600);">${p.address}</div></div></div></td>
+                    <td>$${p.price.toLocaleString()}</td>
+                    <td><span class="status-badge status-active">Activa</span></td>
+                    <td>${p.views}</td>
+                    <td><button class="btn btn-secondary" style="padding: 0.5rem;" onclick="router.navigate('property', {propertyId: ${p.id}})"><i class="fas fa-eye"></i></button></td>
+                </tr>
+            `).join('');
+            
+            const recentLeads = store.leads.slice(-5).reverse();
+            document.getElementById('recentLeads').innerHTML = recentLeads.length === 0 
+                ? '<p style="color: var(--gray-600); text-align: center; padding: 2rem;">No hay leads recientes</p>'
+                : recentLeads.map(l => `
+                    <div class="lead-item">
+                        <div class="lead-avatar">${l.name.charAt(0).toUpperCase()}</div>
+                        <div class="lead-info">
+                            <h4>${l.name}</h4>
+                            <p>${l.propertyTitle}</p>
+                            <p style="font-size: 0.75rem;">${l.date}</p>
+                        </div>
+                    </div>
+                `).join('');
+            
+            document.getElementById('activeAdsTable').innerHTML = myAds.length === 0
+                ? '<tr><td colspan="2" style="text-align: center; color: var(--gray-600);">No hay publicidades activas</td></tr>'
+                : myAds.map(a => <tr><td>${a.propertyTitle}</td><td><span class="status-badge status-active">Activa</span></td></tr>).join('');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = toast ${type};
+            const icons = { success: 'fa-check-circle', error: 'fa-exclamation-circle', info: 'fa-info-circle' };
+            toast.innerHTML = <i class="fas ${icons[type]}"></i><span>${message}</span>;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 4000);
+        }
+
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal-overlay')) e.target.classList.remove('active');
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initStore();
+            auth.updateUI();
+            renderFeaturedProperties();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,354 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2639
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fnil\fcharset0 HelveticaNeue;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\deftab560
+\pard\pardeftab560\slleading20\partightenfactor0
+
+\f0\fs26 \cf0 <!-- Navigation -->\
+    <nav class="navbar">\
+        <div class="nav-container">\
+            <a href="#" class="logo" onclick="router.navigate('home')">\
+                <i class="fas fa-home"></i>\
+                Likea Online\
+            </a>\
+            <div class="nav-links">\
+                <a class="nav-link" onclick="router.navigate('listings')">Comprar</a>\
+                <a class="nav-link" onclick="router.navigate('listings')">Alquilar</a>\
+                <a class="nav-link" onclick="router.navigate('dashboard')">Dashboard</a>\
+                <button class="btn btn-primary" id="authBtn" onclick="auth.toggleModal()">Iniciar Sesi\'f3n</button>\
+            </div>\
+        </div>\
+    </nav>\
+\
+    <!-- Main Content -->\
+    <main class="main-content">\
+        <!-- Home Page -->\
+        <div id="home" class="page active">\
+            <section class="hero">\
+                <h1>Encontr\'e1 tu hogar ideal</h1>\
+                <p>M\'e1s de 10,000 propiedades en Buenos Aires y alrededores</p>\
+            </section>\
+\
+            <div class="search-container">\
+                <div class="search-box">\
+                    <div class="search-grid">\
+                        <div class="form-group">\
+                            <label>Ubicaci\'f3n</label>\
+                            <input type="text" class="form-control" id="homeSearch" placeholder="\'bfD\'f3nde quer\'e9s vivir?">\
+                        </div>\
+                        <div class="form-group">\
+                            <label>Tipo</label>\
+                            <select class="form-control" id="homeType">\
+                                <option value="">Todos</option>\
+                                <option value="apartment">Departamento</option>\
+                                <option value="house">Casa</option>\
+                                <option value="ph">PH</option>\
+                                <option value="loft">Loft</option>\
+                            </select>\
+                        </div>\
+                        <div class="form-group">\
+                            <label>Precio M\'e1x</label>\
+                            <select class="form-control" id="homePrice">\
+                                <option value="">Sin l\'edmite</option>\
+                                <option value="150000">USD 150,000</option>\
+                                <option value="300000">USD 300,000</option>\
+                                <option value="500000">USD 500,000</option>\
+                                <option value="1000000">USD 1,000,000</option>\
+                            </select>\
+                        </div>\
+                        <button class="btn btn-primary search-btn" onclick="searchFromHome()">\
+                            <i class="fas fa-search"></i> Buscar\
+                        </button>\
+                    </div>\
+                </div>\
+            </div>\
+\
+            <section class="features">\
+                <h2 class="section-title">\'bfPor qu\'e9 elegir Likea?</h2>\
+                <div class="features-grid">\
+                    <div class="feature-card">\
+                        <div class="feature-icon"><i class="fas fa-search"></i></div>\
+                        <h3>B\'fasqueda Inteligente</h3>\
+                        <p>Encontr\'e1 tu propiedad ideal con filtros avanzados y mapa interactivo</p>\
+                    </div>\
+                    <div class="feature-card">\
+                        <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>\
+                        <h3>Propiedades Verificadas</h3>\
+                        <p>Todas nuestras propiedades pasan por un proceso de verificaci\'f3n</p>\
+                    </div>\
+                    <div class="feature-card">\
+                        <div class="feature-icon"><i class="fas fa-rocket"></i></div>\
+                        <h3>Promocion\'e1 tu Propiedad</h3>\
+                        <p>Destac\'e1 tu aviso y lleg\'e1 a miles de compradores potenciales</p>\
+                    </div>\
+                </div>\
+            </section>\
+\
+            <section class="properties-section">\
+                <div class="section-header">\
+                    <h2>Propiedades Destacadas</h2>\
+                    <button class="btn btn-secondary" onclick="router.navigate('listings')">Ver todas</button>\
+                </div>\
+                <div class="properties-grid" id="featuredProperties"></div>\
+            </section>\
+        </div>\
+\
+        <!-- Listings Page -->\
+        <div id="listings" class="page">\
+            <div class="listings-container">\
+                <aside class="listings-sidebar">\
+                    <h3>Filtros</h3>\
+                    <div class="filters">\
+                        <div class="filter-group">\
+                            <h4>Ubicaci\'f3n</h4>\
+                            <input type="text" class="form-control" id="filterLocation" placeholder="Barrio o ciudad">\
+                        </div>\
+                        <div class="filter-group">\
+                            <h4>Tipo de Propiedad</h4>\
+                            <div class="checkbox-group">\
+                                <label class="checkbox-label"><input type="checkbox" value="apartment" checked onchange="filterProperties()"> Departamento</label>\
+                                <label class="checkbox-label"><input type="checkbox" value="house" checked onchange="filterProperties()"> Casa</label>\
+                                <label class="checkbox-label"><input type="checkbox" value="ph" checked onchange="filterProperties()"> PH</label>\
+                                <label class="checkbox-label"><input type="checkbox" value="loft" checked onchange="filterProperties()"> Loft</label>\
+                            </div>\
+                        </div>\
+                        <div class="filter-group">\
+                            <h4>Rango de Precio (USD)</h4>\
+                            <div class="price-range">\
+                                <input type="number" class="form-control" id="minPrice" placeholder="Min" onchange="filterProperties()">\
+                                <span>-</span>\
+                                <input type="number" class="form-control" id="maxPrice" placeholder="Max" onchange="filterProperties()">\
+                            </div>\
+                        </div>\
+                        <div class="filter-group">\
+                            <h4>Dormitorios</h4>\
+                            <div class="checkbox-group">\
+                                <label class="checkbox-label"><input type="checkbox" value="1" checked onchange="filterProperties()"> 1</label>\
+                                <label class="checkbox-label"><input type="checkbox" value="2" checked onchange="filterProperties()"> 2</label>\
+                                <label class="checkbox-label"><input type="checkbox" value="3" checked onchange="filterProperties()"> 3+</label>\
+                            </div>\
+                        </div>\
+                    </div>\
+                    <h3>Resultados</h3>\
+                    <div id="listingsResults"></div>\
+                </aside>\
+                <div class="listings-map">\
+                    <div class="map-placeholder">\
+                        <i class="fas fa-map-marked-alt" style="font-size: 4rem; margin-bottom: 1rem;"></i>\
+                        <p>Mapa Interactivo</p>\
+                        <p style="font-size: 0.9rem;">Hac\'e9 clic en los marcadores para ver propiedades</p>\
+                    </div>\
+                    <div id="mapMarkers"></div>\
+                </div>\
+            </div>\
+        </div>\
+\
+        <!-- Property Detail Page -->\
+        <div id="property" class="page">\
+            <div class="property-detail">\
+                <button class="btn btn-secondary" onclick="router.back()" style="margin-bottom: 1rem;">\
+                    <i class="fas fa-arrow-left"></i> Volver\
+                </button>\
+                <div class="detail-grid">\
+                    <div class="detail-main">\
+                        <div class="detail-gallery">\
+                            <img id="detailMainImage" class="detail-main-image" src="" alt="">\
+                            <div class="detail-thumbnails" id="detailThumbnails"></div>\
+                        </div>\
+                        <div class="detail-info">\
+                            <div class="detail-header">\
+                                <div class="detail-price" id="detailPrice"></div>\
+                                <h1 class="detail-title" id="detailTitle"></h1>\
+                                <div class="detail-address" id="detailAddress"></div>\
+                            </div>\
+                            <div class="detail-features-grid" id="detailFeatures"></div>\
+                            <div class="detail-description">\
+                                <h3 style="margin-bottom: 1rem;">Descripci\'f3n</h3>\
+                                <p id="detailDescription"></p>\
+                            </div>\
+                        </div>\
+                    </div>\
+                    <aside class="detail-sidebar">\
+                        <div class="contact-card">\
+                            <h3>Contactar al Vendedor</h3>\
+                            <form class="contact-form" onsubmit="submitLead(event)">\
+                                <div class="form-group">\
+                                    <label>Nombre</label>\
+                                    <input type="text" class="form-control" id="leadName" required>\
+                                </div>\
+                                <div class="form-group">\
+                                    <label>Email</label>\
+                                    <input type="email" class="form-control" id="leadEmail" required>\
+                                </div>\
+                                <div class="form-group">\
+                                    <label>Tel\'e9fono</label>\
+                                    <input type="tel" class="form-control" id="leadPhone">\
+                                </div>\
+                                <div class="form-group">\
+                                    <label>Mensaje</label>\
+                                    <textarea class="form-control" id="leadMessage" placeholder="Hola, me interesa esta propiedad..."></textarea>\
+                                </div>\
+                                <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar Consulta</button>\
+                            </form>\
+                            <hr style="margin: 1.5rem 0; border: none; border-top: 1px solid var(--gray-200);">\
+                            <button class="btn btn-success promote-btn" onclick="openPromoteModal()">\
+                                <i class="fas fa-rocket"></i> Promocionar Propiedad\
+                            </button>\
+                            <p style="margin-top: 1rem; font-size: 0.875rem; color: var(--gray-600); text-align: center;">Destac\'e1 tu aviso por solo USD 30</p>\
+                        </div>\
+                    </aside>\
+                </div>\
+            </div>\
+        </div>\
+\
+        <!-- Dashboard Page -->\
+        <div id="dashboard" class="page">\
+            <div class="dashboard">\
+                <div class="dashboard-header">\
+                    <h1>Dashboard</h1>\
+                    <p style="color: var(--gray-600);">Bienvenido de vuelta, <span id="userName">Usuario</span></p>\
+                </div>\
+\
+                <div class="dashboard-stats">\
+                    <div class="stat-card">\
+                        <div class="stat-icon blue"><i class="fas fa-home"></i></div>\
+                        <div class="stat-info">\
+                            <h4>Mis Propiedades</h4>\
+                            <div class="stat-value" id="statProperties">0</div>\
+                        </div>\
+                    </div>\
+                    <div class="stat-card">\
+                        <div class="stat-icon green"><i class="fas fa-user-check"></i></div>\
+                        <div class="stat-info">\
+                            <h4>Leads Recibidos</h4>\
+                            <div class="stat-value" id="statLeads">0</div>\
+                        </div>\
+                    </div>\
+                    <div class="stat-card">\
+                        <div class="stat-icon orange"><i class="fas fa-eye"></i></div>\
+                        <div class="stat-info">\
+                            <h4>Vistas Totales</h4>\
+                            <div class="stat-value" id="statViews">0</div>\
+                        </div>\
+                    </div>\
+                    <div class="stat-card">\
+                        <div class="stat-icon red"><i class="fas fa-ad"></i></div>\
+                        <div class="stat-info">\
+                            <h4>Publicidad Activa</h4>\
+                            <div class="stat-value" id="statAds">0</div>\
+                        </div>\
+                    </div>\
+                </div>\
+\
+                <div class="dashboard-grid">\
+                    <div class="dashboard-card">\
+                        <h3>Mis Propiedades <button class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.875rem;"><i class="fas fa-plus"></i> Nueva</button></h3>\
+                        <table class="table">\
+                            <thead>\
+                                <tr><th>Propiedad</th><th>Precio</th><th>Estado</th><th>Vistas</th><th>Acciones</th></tr>\
+                            </thead>\
+                            <tbody id="myPropertiesTable"></tbody>\
+                        </table>\
+                    </div>\
+\
+                    <div>\
+                        <div class="dashboard-card" style="margin-bottom: 2rem;">\
+                            <h3>Leads Recientes</h3>\
+                            <div id="recentLeads"></div>\
+                        </div>\
+                        <div class="dashboard-card">\
+                            <h3>Publicidades Activas</h3>\
+                            <table class="table">\
+                                <thead>\
+                                    <tr><th>Propiedad</th><th>Estado</th></tr>\
+                                </thead>\
+                                <tbody id="activeAdsTable"></tbody>\
+                            </table>\
+                        </div>\
+                    </div>\
+                </div>\
+            </div>\
+        </div>\
+    </main>\
+\
+    <!-- Auth Modal -->\
+    <div class="modal-overlay" id="authModal">\
+        <div class="modal" style="max-width: 450px;">\
+            <div class="modal-body" style="padding: 2.5rem;">\
+                <div style="text-align: center; margin-bottom: 2rem;">\
+                    <h2 id="authTitle">Iniciar Sesi\'f3n</h2>\
+                    <p class="auth-subtitle" id="authSubtitle">Ingres\'e1 a tu cuenta de Likea</p>\
+                </div>\
+                <form class="auth-form" id="authForm" onsubmit="auth.handleSubmit(event)">\
+                    <div class="form-group" id="nameField" style="display: none;">\
+                        <label>Nombre completo</label>\
+                        <input type="text" class="form-control" id="authName" placeholder="Tu nombre">\
+                    </div>\
+                    <div class="form-group">\
+                        <label>Email</label>\
+                        <input type="email" class="form-control" id="authEmail" placeholder="tu@email.com" required>\
+                    </div>\
+                    <div class="form-group">\
+                        <label>Contrase\'f1a</label>\
+                        <input type="password" class="form-control" id="authPassword" placeholder="\'95\'95\'95\'95\'95\'95\'95\'95" required>\
+                    </div>\
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">\
+                        <span id="authButtonText">Iniciar Sesi\'f3n</span>\
+                    </button>\
+                </form>\
+                <div class="auth-footer">\
+                    <p id="authToggleText">\'bfNo ten\'e9s cuenta? <a onclick="auth.toggleMode()">Registrate</a></p>\
+                </div>\
+            </div>\
+        </div>\
+    </div>\
+\
+    <!-- Promote Modal -->\
+    <div class="modal-overlay" id="promoteModal">\
+        <div class="modal">\
+            <div class="modal-header">\
+                <h3><i class="fas fa-rocket"></i> Promocionar Propiedad</h3>\
+                <button class="close-btn" onclick="closePromoteModal()">&times;</button>\
+            </div>\
+            <div class="modal-body">\
+                <p>Destac\'e1 tu propiedad y lleg\'e1 a miles de compradores potenciales en Likea Network.</p>\
+                \
+                <div class="payment-breakdown">\
+                    <div class="breakdown-row">\
+                        <span class="breakdown-label">Inversi\'f3n en publicidad <i class="fas fa-info-circle info-icon" title="USD 20 se destinan directamente a publicidad"></i></span>\
+                        <span>USD 20.00</span>\
+                    </div>\
+                    <div class="breakdown-row">\
+                        <span class="breakdown-label">Comisi\'f3n Likea Online <i class="fas fa-info-circle info-icon" title="USD 10 por gesti\'f3n y plataforma"></i></span>\
+                        <span>USD 10.00</span>\
+                    </div>\
+                    <div class="breakdown-row">\
+                        <span>Total a pagar</span>\
+                        <span style="color: var(--primary); font-size: 1.25rem;">USD 30.00</span>\
+                    </div>\
+                </div>\
+\
+                <div style="background: #e3f2fd; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">\
+                    <p style="font-size: 0.9rem; color: var(--primary);"><i class="fas fa-lightbulb"></i> <strong>Tip:</strong> Las propiedades promocionadas reciben hasta 5x m\'e1s vistas.</p>\
+                </div>\
+\
+                <div class="form-group">\
+                    <label>Duraci\'f3n de la campa\'f1a</label>\
+                    <select class="form-control" id="campaignDuration">\
+                        <option value="7">7 d\'edas - USD 30</option>\
+                        <option value="14">14 d\'edas - USD 50 (Ahorr\'e1 USD 10)</option>\
+                        <option value="30">30 d\'edas - USD 90 (Ahorr\'e1 USD 30)</option>\
+                    </select>\
+                </div>\
+            </div>\
+            <div class="modal-footer">\
+                <button class="btn btn-secondary" onclick="closePromoteModal()">Cancelar</button>\
+                <button class="btn btn-success" onclick="processPayment()"><i class="fas fa-credit-card"></i> Pagar con Stripe</button>\
+            </div>\
+        </div>\
+    </div>\
+\
+    <!-- Toast Container -->\
+    <div class="toast-container" id="toastContainer"></div>}
